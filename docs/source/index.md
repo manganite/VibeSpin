@@ -1,3 +1,9 @@
+---
+myst:
+  html_meta:
+    "description lang=en": "VibeSpin documentation: a Python framework for simulating and analyzing two-dimensional lattice spin models (Ising, XY and q-state Clock) with Numba-accelerated Monte Carlo, including physics background, benchmarks and API reference."
+---
+
 # VibeSpin Documentation Hub
 
 Welcome to the VibeSpin documentation. VibeSpin is a high-performance Python framework for simulating and analyzing two-dimensional lattice spin models, including the foundational **Ising, XY, and Clock models**.
