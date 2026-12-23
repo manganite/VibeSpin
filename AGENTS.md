@@ -131,7 +131,7 @@ Review the change (`git diff master...HEAD`), not the project: findings are only
     -   `docs(readme): update installation instructions`
     -   `test(ising): add tests for Wolff algorithm`
     -   `phys(clock): implement discrete speedup for q-state models`
-- **GitHub Sync**: After a successful local commit, ask the user if they wish to push to the remote repository.
+- **GitHub Sync**: Pushing a feature branch and opening a pull request need no question. Merging does (see Way of Working).
 - **Changelog Updates**: Update `CHANGELOG.md` as part of any task that alters user-facing behavior (physics, new features, CLI changes, bug fixes, breaking API changes, or NPZ schemas): add an entry under the `[Unreleased]` heading, grouped as Added, Changed, Deprecated, Removed, Fixed, or Security.
 - **Versioning Policy**: The project follows Semantic Versioning (`MAJOR.MINOR.PATCH`). When instructed to prepare a release, automatically transition all `[Unreleased]` entries in `CHANGELOG.md` to a new version block (e.g., `## [1.2.0] - YYYY-MM-DD`). Propose the appropriate version increment based on the types of changes in the unreleased section (MAJOR for breaking changes, MINOR for new features, PATCH for bug fixes).
 
