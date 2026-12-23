@@ -67,6 +67,8 @@
 <li class="toctree-l3"><a class="reference internal" href="#additional-writing-guidance">Additional Writing Guidance</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="#way-of-working">Way of Working</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#review-before-a-pull-request-is-handed-over">Review Before a Pull Request Is Handed Over</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#mandatory-development-policies">Mandatory Development Policies</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#high-performance-computing-numba-jit">1. High Performance Computing (Numba JIT)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#code-quality-type-safety">2. Code Quality &amp; Type Safety</a></li>
@@ -202,6 +204,27 @@
 </ul>
 </section>
 </section>
+<section id="way-of-working">
+<h2>Way of Working<a class="headerlink" href="#way-of-working" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Open work, ideas, bugs and questions are GitHub issues; larger work is an <code class="docutils literal notranslate"><span class="pre">epic</span></code> issue. No TODO, STATUS or BACKLOG files.</p></li>
+<li><p>An issue labelled <code class="docutils literal notranslate"><span class="pre">idea</span></code> is not commissioned: implement it only on the maintainer’s word.</p></li>
+<li><p>Ask when something is unclear; say so when you do not know. A question that would change a plan, a rule or a convention goes to the maintainer with options and a recommendation.</p></li>
+<li><p>Never commit to <code class="docutils literal notranslate"><span class="pre">master</span></code>: a branch, then a pull request. Merging, releases, tags and publishing only on the maintainer’s OK.</p></li>
+<li><p>A new runtime dependency only with the maintainer’s consent.</p></li>
+<li><p>This repository is public: nothing private in it; on the maintainer’s computer commit with the GitHub noreply address.</p></li>
+</ul>
+</section>
+<section id="review-before-a-pull-request-is-handed-over">
+<h2>Review Before a Pull Request Is Handed Over<a class="headerlink" href="#review-before-a-pull-request-is-handed-over" title="Link to this heading"></a></h2>
+<p>When in doubt, take the higher tier.</p>
+<ul class="simple">
+<li><p>None (typos, wording, dependency patches): CI only.</p></li>
+<li><p>Normal (other code, tests, CI, notebooks, documentation of behaviour): one review of the diff.</p></li>
+<li><p>Thorough (anything that changes computed results, NPZ schemas, public API including script CLI arguments and outputs, these rules, releases and deployment, deleting or moving content): an independent agent given only repository, branch and purpose.</p></li>
+</ul>
+<p>Review the change (<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">master...HEAD</span></code>), not the project: findings are only about what it causes or breaks. Note the last reviewed commit in the pull request and start a follow-up review there. What was already there becomes an issue.</p>
+</section>
 <section id="mandatory-development-policies">
 <h2>Mandatory Development Policies<a class="headerlink" href="#mandatory-development-policies" title="Link to this heading"></a></h2>
 <p><strong>Scope Discipline</strong>: Never change, rewrite, or delete code/text that is unrelated to the current task. Keep all edits strictly focused on the requested objective.</p>
@@ -292,7 +315,7 @@ mypy<span class="w"> </span>--explicit-package-bases<span class="w"> </span>mode
 <li><p><code class="docutils literal notranslate"><span class="pre">phys(clock):</span> <span class="pre">implement</span> <span class="pre">discrete</span> <span class="pre">speedup</span> <span class="pre">for</span> <span class="pre">q-state</span> <span class="pre">models</span></code></p></li>
 </ul>
 </li>
-<li><p><strong>GitHub Sync</strong>: After a successful local commit, ask the user if they wish to push to the remote repository.</p></li>
+<li><p><strong>GitHub Sync</strong>: Pushing a feature branch and opening a pull request need no question. Merging does (see Way of Working).</p></li>
 <li><p><strong>Changelog Updates</strong>: Update <code class="docutils literal notranslate"><span class="pre">CHANGELOG.md</span></code> as part of any task that alters user-facing behavior (physics, new features, CLI changes, bug fixes, breaking API changes, or NPZ schemas): add an entry under the <code class="docutils literal notranslate"><span class="pre">[Unreleased]</span></code> heading, grouped as Added, Changed, Deprecated, Removed, Fixed, or Security.</p></li>
 <li><p><strong>Versioning Policy</strong>: The project follows Semantic Versioning (<code class="docutils literal notranslate"><span class="pre">MAJOR.MINOR.PATCH</span></code>). When instructed to prepare a release, automatically transition all <code class="docutils literal notranslate"><span class="pre">[Unreleased]</span></code> entries in <code class="docutils literal notranslate"><span class="pre">CHANGELOG.md</span></code> to a new version block (e.g., <code class="docutils literal notranslate"><span class="pre">##</span> <span class="pre">[1.2.0]</span> <span class="pre">-</span> <span class="pre">YYYY-MM-DD</span></code>). Propose the appropriate version increment based on the types of changes in the unreleased section (MAJOR for breaking changes, MINOR for new features, PATCH for bug fixes).</p></li>
 </ul>
@@ -348,6 +371,7 @@ mypy<span class="w"> </span>--explicit-package-bases<span class="w"> </span>mode
 <li><p><code class="docutils literal notranslate"><span class="pre">BIBLIOGRAPHY.md</span></code>: Central repository for all scientific references used in the project.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">SCRIPTS.md</span></code>: Catalog of entry-point scripts with usage descriptions.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code>: This agent instruction guide.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CLAUDE.md</span></code>: Imports <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>: Project metadata, dependencies, and tool configuration (ruff, mypy, pytest).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">uv.lock</span></code>: Locked dependencies, the single source of truth for the project environment (<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span> <span class="pre">--all-extras</span></code>). Change dependencies through <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> or <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">lock</span> <span class="pre">--upgrade-package</span> <span class="pre">&lt;name&gt;</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>: Pip-compatible export of <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code>, regenerated by a pre-commit hook. Never edit it by hand; CI fails if it disagrees with <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code>.</p></li>
