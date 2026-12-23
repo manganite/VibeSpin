@@ -48,6 +48,24 @@ Explanatory text should read as sober scientific prose. Avoid the register of AI
 - Prefer specific statements over broad generalities; name the mechanism, failure mode, or trade-off directly.
 - Adapt confidence and hedging to context: be firm for established behavior, cautious for uncertain claims or extrapolation.
 
+## Way of Working
+
+- Open work, ideas, bugs and questions are GitHub issues; larger work is an `epic` issue. No TODO, STATUS or BACKLOG files.
+- An issue labelled `idea` is not commissioned: implement it only on the maintainer's word.
+- Ask when something is unclear; say so when you do not know. A question that would change a plan, a rule or a convention goes to the maintainer with options and a recommendation.
+- Never commit to `master`: a branch, then a pull request. Merging, releases, tags and publishing only on the maintainer's OK.
+- A new runtime dependency only with the maintainer's consent.
+- This repository is public: nothing private in it; on the maintainer's computer commit with the GitHub noreply address.
+
+## Review Before a Pull Request Is Handed Over
+
+When in doubt, take the higher tier.
+- None (typos, wording, dependency patches): CI only.
+- Normal (scripts, notebooks, documentation of behaviour): one review of the diff.
+- Thorough (simulation kernels, observables and estimators, NPZ schemas, public API, these rules, releases and deployment, deleting or moving content): an independent agent given only repository, branch and purpose.
+
+Review the change (`git diff master...HEAD`), not the project: findings are only about what it causes or breaks. Note the last reviewed commit in the pull request and start a follow-up review there. What was already there becomes an issue.
+
 ## Mandatory Development Policies
 
 **Scope Discipline**: Never change, rewrite, or delete code/text that is unrelated to the current task. Keep all edits strictly focused on the requested objective.
